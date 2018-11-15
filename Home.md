@@ -1,1 +1,81 @@
-Welcome to the incremental-seff-parameter-estimation wiki!
+# Home
+
+Welcome to the Vitruv-Applications-PCMJavaAdditionals wiki!
+
+This repository contains multiple PCM-Java application projects for integrating existing projects and supporting SEFF reconstruction.
+
+[[_TOC_]]
+
+## Setup
+
+The setup for executing projects in this repository is complicated, because multiple projects in this repository as well as their dependencies are not well maintained and contain build errors as well as flaky tests.
+
+The eclipse version Oxygen.3a Release (4.7.3a) is used.
+
+The following plugins must be installed from their update sites.
+
+- Instrumentation Record Language - https://build.se.informatik.uni-kiel.de/eus/mdm/snapshot/
+- Palladio - https://sdqweb.ipd.kit.edu/eclipse/palladiosimulator/releases/1.1.0/
+- JaMoPP - http://update.jamopp.org/trunk/
+- Vitruv - http://vitruv.tools/updatesite/nightly
+
+The following images show which project sources must be loaded and which not.
+
+From https://svnserver.informatik.kit.edu/i43/svn/code/SoMoX/Addons/EJBmox
+
+![Classes](Setup/EJBMox.png)
+
+From https://github.com/janosch715/SoMoXWithJaMoPP.git
+
+![Classes](Setup/SoMoXWithJaMoPP.png)
+
+From https://github.com/janosch715/Vitruv-Applications-ComponentBasedSystems.git
+
+![Classes](Setup/Vitruv-Applications-ComponentBasedSystems.png)
+
+From https://github.com/janosch715/Vitruv-Applications-PCMJavaAdditionals.git on branch `seff-parameter-estimation`.
+
+![Classes](Setup/Vitruv-Applications-PCMJavaAdditionals.png)
+
+## Code Style
+
+The files `clean-up.xml` and `formatter.xml` under the repository root define the code style of java files and can be imported in eclipse. At this moment only the projects of [SEFF Parameter Estimation](#seff-parameter-estimation) use these styles.
+
+## Project Sources
+
+This section gives an overview of the different projects in this repository. The main project sources are located under the directory `/bundles` and the tests under the directory `/tests`.
+
+### SEFF Parameter Estimation
+
+The following projects contain the logic for estimating SEFF Parameters, like loop iterations, branch probabilities and resource demands.
+
+- The project `tools.vitruv.applications.pcmjava.modelrefinement.parameters` contains the analysis part of the SEFF parameter estimation. Monitoring records are read and we estimate Stochastic Expressions based on them. The class `SeffParameterEstimation` is the main entry point. For example usage see the following test project.
+- The project `tools.vitruv.applications.pcmjava.modelrefinement.parameters.monitoring` contains logic which is needed by instrumented code, in order to produce monitoring records. The main class is `ThreadMonitoringController`. For example usage see the following test project.
+- The project `tools.vitruv.applications.pcmjava.modelrefinement.parameters.tests` contains tests and evaluations, using the previous described projects. The project contains example java applications for generating monitoring records, located in the package `monitoring.tests`. The unit tests in the package `tools.vitruv.applications.pcmjava.modelrefinement.parameters` use additional data located in the directory `test-data`. Examine the class `SeffParameterEstimationTest` for the usage of the main component `SeffParameterEstimation`. The unit tests can be executed **only as plugin** java unit tests in eclipse.
+
+#### Architecture
+
+The following figures describe the architecture of the SEFF Parameter estimation. The components diagram shows the dependencies between the different components and their interfaces. The functionality is divided into five components. The main component `Seff Parameter Estimation` delegates the tasks to further components.
+
+Components ![Classes](SEFF-Parameter-Estimation/architecture-Components.png)
+*The component diagram shows the dependencies between the different components and their interfaces. The Seff Parameter Estimation component for example depends on interfaces, which the Loop Estimation, Branch Estimation and Resource Demand Estimation components provide.*
+
+The Seff Parameter Estimation component calls the Loop Estimation, Branch Estimation and Resource Demand Estimation components. The Resource Demand Estimation needs the Utilization Estimation component, which requests predictions from the Loop Estimation, Branch Estimation and Resource Demand Estimation components. The following figure depicts the call sequence between the components.
+
+Call Sequence ![Classes](SEFF-Parameter-Estimation/architecture-Sequence.png)
+*The sequence diagram illustrates the interactions between the components. For example the Seff Parameter Estimation calls the Loop Estimation component. The frame `multiple` indicates that the included interactions may occur multiple times.*
+
+THe following diagram shows the different interfaces, which the components implement. The component Seff Parameter Estimation depends on the interfaces BranchEstimation, LoopEstimation and ResourceDemandEstimation. These interfaces have the single method update, which is responsible for updating the passed PCM repository by setting the Stochastic Expressions of BRanches, Loops and Resource Demands. The component Resource Demand Estimation depends on the interface ResourceUtilizationEstimation. This interface has the single method estimateRemainingRemainingUtilization, which is responsible for estimating the utilization of the monitored internal actions, by predicting the utilization of not monitored internal actions and subtract them from the actual measured utilization,. The component Utilization Estimation depends on the interfaces ResourceDemandPrediction, LoopPrediction and BranchPrediction. These interfaces have a single method, which is responsible for predictions. These predictions are required by the Utilization Estimation component, in oder to predict a control flow and which not monitored internal actions are executed.
+
+Component Interfaces ![Classes](SEFF-Parameter-Estimation/architecture-Component-Interfaces.png)
+*This diagram shows the interfaces in detail, which the components implement and depend on. For example the Branch Estimation component implements the interfaces BRanchEstimation and BranchPrediction and the Resource Demand Estimation depends on the interface ResourceUtilizationEstimation.*
+
+The following class diagram shows the different monitoring records. These records are defined via the Kieker Instrumentation Record Language (IRL). The abstract template RecordWithSession contains common fields and references a ServiceCallRecord via its serviceExecutionId field.
+
+Monitoring Records ![Classes](SEFF-Parameter-Estimation/architecture-Records.png)
+*The class diagram shows the different monitoring records. The RecordWithSession is an abstract template, which the other records extend. The RecordWithSession references a ServiceCallRecord via its serviceExecutionId field.*
+
+The following component diagram shows the Kieker records reading pipeline. The records are read by the Kieker FSReader from the filesystem, then passed to the Kieker Session Filter, which filters the sessionId field of the records. The filtered records are passed to the Kieker Loop Filter, Kieker Branch Filter, Kieker Response Time Filter, Kieker Service Call Filter and Kieker Resource Utilization Filter. These filters store the records in memory and implement DataSet interfaces, via which the estimation components access the data.
+
+Monitoring Records Reader ![Classes](SEFF-Parameter-Estimation/architecture-kieker-reader.png)
+*The following component diagram shows the Kieker records reading pipeline and how a record is passed through. The Kieker FSReader, for example, passes records to the Kieker Session Filter.*
