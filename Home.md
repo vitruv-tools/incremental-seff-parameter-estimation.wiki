@@ -1,5 +1,7 @@
 This repository contains plugins that estimate the performance parameters of Palladio Component Models (PCM) iteratively, e.g. resource demands, branch probability and the number of loop iterations.
- For this goal, the monitoring data which are affected by an iterative source code change are used. We use a decision tree to build a predictive model for branch transitions and regression analysis to build a predictive model for loop iterations and resource demands. These predictive models can include dependency relations to service call arguments. 
+
+For this goal, the monitoring data which are affected by an iterative source code change are used. We use a decision tree to build a predictive model for branch transitions and regression analysis to build a predictive model for loop iterations and resource demands. These predictive models can include dependency relations to service call arguments. 
+
 To estimate resource demands iteratively, we must know all resource demands that are executed in a system. We monitor only a part of a system during one iteration and must estimate which resource demands are executed, but not monitored. We use the previously estimated performance model parameters and the control flow information of services to traverse the control flow in order to detect non-monitored resource demands.
 
 ## Setup
