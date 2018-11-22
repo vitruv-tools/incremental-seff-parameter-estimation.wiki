@@ -1,15 +1,10 @@
 # Home
 
-Welcome to the Vitruv-Applications-PCMJavaAdditionals wiki!
-
-This repository contains multiple PCM-Java application projects for integrating existing projects and supporting SEFF reconstruction.
-
-[[_TOC_]]
+This repository contains plugins that estimate the performance parameters of Palladio Component Models (PCM) iteratively, e.g. resource demands, branch probability and the number of loop iterations.
+ For this goal, the monitoring data which are affected by an iterative source code change are used. We use a decision tree to build a predictive model for branch transitions and regression analysis to build a predictive model for loop iterations and resource demands. These predictive models can include dependency relations to service call arguments. 
+To estimate resource demands iteratively, we must know all resource demands that are executed in a system. We monitor only a part of a system during one iteration and must estimate which resource demands are executed, but not monitored. We use the previously estimated performance model parameters and the control flow information of services to traverse the control flow in order to detect non-monitored resource demands.
 
 ## Setup
-
-The setup for executing projects in this repository is complicated, because multiple projects in this repository as well as their dependencies are not well maintained and contain build errors as well as flaky tests.
-
 The eclipse version Oxygen.3a Release (4.7.3a) is used.
 
 The following plugins must be installed from their update sites.
@@ -19,31 +14,13 @@ The following plugins must be installed from their update sites.
 - JaMoPP - http://update.jamopp.org/trunk/
 - Vitruv - http://vitruv.tools/updatesite/nightly
 
-The following images show which project sources must be loaded and which not.
-
-From https://svnserver.informatik.kit.edu/i43/svn/code/SoMoX/Addons/EJBmox
-
-![Classes](Setup/EJBMox.png)
-
-From https://github.com/janosch715/SoMoXWithJaMoPP.git
-
-![Classes](Setup/SoMoXWithJaMoPP.png)
-
-From https://github.com/janosch715/Vitruv-Applications-ComponentBasedSystems.git
-
-![Classes](Setup/Vitruv-Applications-ComponentBasedSystems.png)
-
-From https://github.com/janosch715/Vitruv-Applications-PCMJavaAdditionals.git on branch `seff-parameter-estimation`.
-
-![Classes](Setup/Vitruv-Applications-PCMJavaAdditionals.png)
-
 ## Code Style
 
 The files `clean-up.xml` and `formatter.xml` under the repository root define the code style of java files and can be imported in eclipse. At this moment only the projects of [SEFF Parameter Estimation](#seff-parameter-estimation) use these styles.
 
 ## Project Sources
 
-This section gives an overview of the different projects in this repository. The main project sources are located under the directory `/bundles` and the tests under the directory `/tests`.
+ The main project sources are located under the directory `/bundles` and the tests under the directory `/tests`.
 
 ### SEFF Parameter Estimation
 
