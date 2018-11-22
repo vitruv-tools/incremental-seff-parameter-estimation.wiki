@@ -14,7 +14,7 @@ The following plugins must be installed from their update sites.
 
 ## Code Style
 
-The files `clean-up.xml` and `formatter.xml` under the repository root define the code style of java files and can be imported in eclipse. At this moment only the projects of [SEFF Parameter Estimation](#seff-parameter-estimation) use these styles.
+The files `clean-up.xml` and `formatter.xml` under the repository root define the code style of java files and can be imported in eclipse. 
 
 ## Project Sources
 
