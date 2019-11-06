@@ -18,7 +18,7 @@ The following plugins must be installed from their update sites.
 --m2e connector for maven archiver pom properties
 --m2e connector for the Maven Dependency Plugin
 
-Please make sure to activate IRL Code Generation after installing the IRL compiler.For the configuration, you must visit in the properties dialog of a project. Open the Kieker IRL section and check the two tabs for Compiler and Targets. The first allows defining the location of the code generation, while the second allows activating various generators. Choose the java generator. You must also activate the generators via the Eclipse preferences dialog.
+Please make sure to activate IRL Code Generation after installing the IRL compiler. For the configuration, you must visit in the properties dialog of a project. Open the Kieker IRL section and check the two tabs for Compiler and Targets. The first allows defining the location of the code generation, while the second allows activating various generators. Choose the java generator. You must also activate the generators via the Eclipse preferences dialog.
 ## Code Style
 
 The files `clean-up.xml` and `formatter.xml` under the repository root define the code style of java files and can be imported in eclipse. 
